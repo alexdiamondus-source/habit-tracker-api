@@ -1,0 +1,64 @@
+@baseUrl = http://localhost:3000/api
+@token = paste-token-here
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "new.user@example.com",
+  "name": "New User",
+  "password": "Password123!"
+}
+
+### Login seeded user
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "demo@example.com",
+  "password": "Password123!"
+}
+
+### Create habit
+POST {{baseUrl}}/habits
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Stretch",
+  "description": "Ten minutes after waking up"
+}
+
+### List active habits
+GET {{baseUrl}}/habits
+Authorization: Bearer {{token}}
+
+### List all habits, including archived
+GET {{baseUrl}}/habits?includeArchived=true
+Authorization: Bearer {{token}}
+
+### Check in today
+POST {{baseUrl}}/habits/1/check-ins
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "note": "Done before work"
+}
+
+### Check-in history
+GET {{baseUrl}}/habits/1/check-ins
+Authorization: Bearer {{token}}
+
+### Habit stats
+GET {{baseUrl}}/stats/habits/1
+Authorization: Bearer {{token}}
+
+### Stats for all my habits
+GET {{baseUrl}}/stats/habits
+Authorization: Bearer {{token}}
+
+### Archive habit
+PATCH {{baseUrl}}/habits/1/archive
+Authorization: Bearer {{token}}

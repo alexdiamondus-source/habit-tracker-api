@@ -1,0 +1,10 @@
+Project: NestJS Habit Tracker API for a backend interview assignment.
+
+Rules for edits:
+- Keep strict TypeScript passing.
+- Keep auth and ownership checks explicit.
+- Avoid broad abstractions unless two or more modules actually need them.
+- Use DTOs for input validation.
+- Use service methods for business rules; controllers should stay small.
+- Comments should explain why something is done, not repeat what the code already says.
+- Leave the README honest about tradeoffs and AI assistance.
